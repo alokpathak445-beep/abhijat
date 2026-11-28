@@ -45,12 +45,12 @@ export function HeroActions() {
 
 const pageSize = 6;
 export function ArticleArchive() {
-  const [category, setCategory] = useState("All stories");
+  const [category, setCategory] = useState("सभी खबरें");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const matched = stories.filter(story => {
-    const haystack = [story.title, story.summary, story.keywords, story.category, "Navbharat Times"].join(" ").toLowerCase();
-    return (category === "All stories" || story.category === category)
+    const haystack = [story.title, story.summary, story.keywords, story.category, "Navbharat Times नवभारत टाइम्स"].join(" ").toLowerCase();
+    return (category === "सभी खबरें" || story.category === category)
       && query.toLowerCase().trim().split(/\s+/).every(term => haystack.includes(term));
   });
   const count = Math.ceil(matched.length / pageSize);
@@ -58,22 +58,22 @@ export function ArticleArchive() {
 
   return <>
     <div className="archive-toolbar">
-      <div className="filters" aria-label="Filter by news category">
-        {["All stories", ...categories].map(item => <button key={item} type="button" className={category === item ? "filter active" : "filter"} aria-pressed={category === item} onClick={() => { setCategory(item); setPage(1); }}>{item}</button>)}
+      <div className="filters" aria-label="श्रेणी के अनुसार खबरें छाँटें">
+        {["सभी खबरें", ...categories].map(item => <button key={item} type="button" className={category === item ? "filter active" : "filter"} aria-pressed={category === item} onClick={() => { setCategory(item); setPage(1); }}>{item}</button>)}
       </div>
-      <label className="search-box"><Search size={18} /><span className="sr-only">Search articles</span>
-        <input type="search" placeholder="Search articles" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} />
+      <label className="search-box"><Search size={18} /><span className="sr-only">खबरें खोजें</span>
+        <input type="search" placeholder="खबरें खोजें" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} />
       </label>
     </div>
-    <p className="result-count" role="status">{matched.length} {matched.length === 1 ? "story" : "stories"}{count > 1 ? ` · Page ${page} of ${count}` : ""}</p>
+    <p className="result-count" role="status">{matched.length} खबरें{count > 1 ? ` · पृष्ठ ${page} / ${count}` : ""}</p>
     {visible.length ? <div className="archive-grid">{visible.map(story => <StoryCard key={story.id} story={story} />)}</div> :
-      <div className="empty"><p>No stories match your search.</p><button className="button secondary" type="button" onClick={() => { setQuery(""); setCategory("All stories"); setPage(1); }}>Clear filters</button></div>}
+      <div className="empty"><p>आपकी खोज से कोई खबर नहीं मिली।</p><button className="button secondary" type="button" onClick={() => { setQuery(""); setCategory("सभी खबरें"); setPage(1); }}>फ़िल्टर हटाएँ</button></div>}
     <div className="archive-bottom">
-      <a href={authorPage} className="text-link">Publisher archive <ArrowRight size={16} /></a>
-      {count > 1 && <nav aria-label="Article pages" className="pagination">
-        <button className="icon-button" aria-label="Previous page" disabled={page === 1} onClick={() => setPage(page - 1)}><ArrowLeft size={17} /></button>
-        {Array.from({ length: count }, (_, i) => i + 1).map(n => <button type="button" className="icon-button" key={n} aria-label={`Page ${n}`} aria-current={page === n ? "page" : undefined} onClick={() => setPage(n)}>{n}</button>)}
-        <button className="icon-button" aria-label="Next page" disabled={page === count} onClick={() => setPage(page + 1)}><ArrowRight size={17} /></button>
+      <a href={authorPage} className="text-link">नवभारत टाइम्स पर सभी लेख <ArrowRight size={16} /></a>
+      {count > 1 && <nav aria-label="लेखों के पृष्ठ" className="pagination">
+        <button className="icon-button" aria-label="पिछला पृष्ठ" disabled={page === 1} onClick={() => setPage(page - 1)}><ArrowLeft size={17} /></button>
+        {Array.from({ length: count }, (_, i) => i + 1).map(n => <button type="button" className="icon-button" key={n} aria-label={`पृष्ठ ${n}`} aria-current={page === n ? "page" : undefined} onClick={() => setPage(n)}>{n}</button>)}
+        <button className="icon-button" aria-label="अगला पृष्ठ" disabled={page === count} onClick={() => setPage(page + 1)}><ArrowRight size={17} /></button>
       </nav>}
     </div>
   </>;

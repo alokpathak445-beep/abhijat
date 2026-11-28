@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 export default function ArticlesPage() {
   return <>
     <Header homeLink="/" />
-    <main id="main" className="section section-muted">
+    <main id="main" lang="hi" className="section section-muted">
       <div className="wrap">
-        <a className="text-link archive-return" href="/"><ArrowLeft size={16} /> Back to portfolio</a>
-        <p className="eyebrow">Published work</p>
-        <h1 className="page-title">Article archive</h1>
-        <p className="section-description">Reporting and curated coverage from Navbharat Times. The original stories are published in Hindi.</p>
+        <a className="text-link archive-return" href="/"><ArrowLeft size={16} /> पोर्टफोलियो पर लौटें</a>
+        <p className="eyebrow">प्रकाशित लेख</p>
+        <h1 className="page-title">लेख संग्रह</h1>
+        <p className="section-description">नवभारत टाइम्स में प्रकाशित रिपोर्ट और संकलित खबरें।</p>
         <ArticleArchive />
       </div>
     </main>

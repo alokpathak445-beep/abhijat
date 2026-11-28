@@ -46,9 +46,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="featured" className="section section-muted" aria-labelledby="featured-title">
+      <section id="featured" lang="hi" className="section section-muted" aria-labelledby="featured-title">
         <div className="wrap">
-          <div className="section-top"><div><p className="eyebrow">Selected reporting</p><h2 id="featured-title">Featured stories</h2></div><a className="text-link" href="/articles">Browse all stories <ArrowRight size={17} /></a></div>
+          <div className="section-top"><div><p className="eyebrow">चुनिंदा रिपोर्टिंग</p><h2 id="featured-title">चुनिंदा खबरें</h2></div><a className="text-link" href="/articles">सभी खबरें देखें <ArrowRight size={17} /></a></div>
           <div className="featured-grid">
             <StoryCard story={stories[0]} large />
             <div className="featured-side">{[stories[6], stories[2], stories[7]].map(story => <StoryCard key={story.id} story={story} compact />)}</div>
@@ -67,10 +67,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="articles" className="section section-muted" aria-labelledby="articles-title">
+      <section id="articles" lang="hi" className="section section-muted" aria-labelledby="articles-title">
         <div className="wrap">
-          <p className="eyebrow">Published work</p><h2 id="articles-title">Article archive</h2>
-          <p className="section-description">Reporting and curated coverage from Navbharat Times. The original stories are published in Hindi.</p>
+          <p className="eyebrow">प्रकाशित लेख</p><h2 id="articles-title">लेख संग्रह</h2>
+          <p className="section-description">नवभारत टाइम्स में प्रकाशित रिपोर्ट और संकलित खबरें।</p>
           <ArticleArchive />
         </div>
       </section>
